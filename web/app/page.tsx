@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { allCases, queueOrder, useStore } from "@/lib/store";
 import { dateLabel, money, moneyShort, relDay, TODAY, NOW_LABEL } from "@/lib/format";
 import { installmentStatus } from "@/lib/priority";
@@ -32,6 +33,7 @@ export default function CommandCenter() {
   const top = queueOrder(live).filter((v) => v.priority.score !== null).slice(0, 5);
   const act = live.filter((v) => v.priority.band === "ACT_NOW").length;
   const inbox = views.filter((v) => v.kase.replyAwaiting);
+  const [intro, setIntro] = useState(true);
 
   return (
     <div className="page">
@@ -40,6 +42,22 @@ export default function CommandCenter() {
         sub={`What needs you now, as of ${NOW_LABEL}. Every figure is calculated from recorded invoices and payments, per currency (USD).`}
       />
       <StateGate loaded={ready} what="The command center" rows={8}>
+        {intro && (
+          <div className="note note-ink mt-5 items-start justify-between gap-6">
+            <div className="max-w-[110ch]">
+              <p className="font-semibold text-base">New here? This is a tool for chasing late invoices.</p>
+              <p className="mt-1">
+                Every overdue invoice is a <span className="font-semibold">case</span>. QarshiKoo ranks the cases, drafts the next message for each, and waits for <span className="font-semibold">you</span> to approve before anything is sent. In this prototype nothing is real: the customers are invented and email is simulated.
+              </p>
+              <p className="mt-1.5">
+                Start with <Link href="/approvals" className="underline font-semibold">Approvals</Link> ({pending.length} waiting for you), or read the <Link href="/help" className="underline font-semibold">two-minute explanation</Link>.
+              </p>
+            </div>
+            <button className="btn btn-sm flex-none" onClick={() => setIntro(false)}>
+              Hide
+            </button>
+          </div>
+        )}
         {/* The ledger: five balance figures as one statement, not five tiles. */}
         <Section title="Balances" aside="USD · only imported invoices · payments are operator-recorded">
           <table className="tbl">

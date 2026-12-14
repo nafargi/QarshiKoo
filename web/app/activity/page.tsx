@@ -30,7 +30,7 @@ export default function ActivityPage() {
     <div className="page">
       <PageHead title="Activity and integrations" sub="Integration mode and health, and the append-only audit trail. Events carry ids and hashes, never message bodies or addresses." />
       <StateGate loaded={ready} what="Activity" empty={<EmptyState title="No audit events yet">Every state change writes an audit event in the same transaction.</EmptyState>}>
-        <Section title="Integrations" aside="Live or simulated is always shown">
+        <Section id="integrations" title="Integrations" aside="Live or simulated is always shown">
           <table className="tbl">
             <thead>
               <tr>

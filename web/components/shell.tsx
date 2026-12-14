@@ -16,6 +16,7 @@ const NAV = [
   { href: "/tasks", label: "Tasks", match: (p: string) => p.startsWith("/tasks") },
   { href: "/analytics", label: "Analytics", match: (p: string) => p.startsWith("/analytics") },
   { href: "/activity", label: "Activity", match: (p: string) => p.startsWith("/activity") },
+  { href: "/help", label: "Help: what is this?", match: (p: string) => p.startsWith("/help") },
 ];
 
 function Mark() {
@@ -102,9 +103,9 @@ function TopBar() {
           {ORG.currency}
         </div>
         <ul className="flex items-center gap-4" aria-label="Integration modes">
-          <Mode name="Gemini" live />
-          <Mode name="Gmail send" />
-          <Mode name="Telegram" />
+          <Mode name="AI reading and writing (Gemini)" short="AI" live tip="The AI that reads customer replies and drafts messages. Connected (live)." />
+          <Mode name="Email sending (Gmail)" short="Email" tip="Email is not connected yet, so sends are simulated and nothing reaches customers." />
+          <Mode name="Alerts (Telegram)" short="Alerts" tip="Telegram alerts are not connected yet (simulated)." />
         </ul>
         <div className="flex items-center gap-2 text-ink-2">
           <span>Tasks evaluated {s.lastEvaluated.slice(5, 10) === "10-19" ? "today" : s.lastEvaluated.slice(5, 10)} {s.lastEvaluated.slice(11, 16)}</span>
@@ -145,12 +146,18 @@ function TopBar() {
   );
 }
 
-function Mode({ name, live }: { name: string; live?: boolean }) {
+function Mode({ name, short, live, tip }: { name: string; short: string; live?: boolean; tip: string }) {
   return (
-    <li className="inline-flex items-center gap-1.5">
-      <Shape kind={live ? "square" : "square-open"} />
-      <span className="font-medium">{name}</span>
-      <span className="text-ink-2">{live ? "live" : "simulated"}</span>
+    <li>
+      <Link
+        href="/activity#integrations"
+        title={`${name}: ${tip} Click for details.`}
+        className="inline-flex items-center gap-1.5 px-2 py-1 border border-transparent hover:border-ink hover:bg-wash-2"
+      >
+        <Shape kind={live ? "square" : "square-open"} />
+        <span className="font-medium">{short}</span>
+        <span className="text-ink-2">{live ? "connected" : "simulated"}</span>
+      </Link>
     </li>
   );
 }

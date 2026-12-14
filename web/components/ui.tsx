@@ -139,10 +139,10 @@ export function StepTag({ s }: { s: StepStatus }) {
 
 export function LevelChip({ level }: { level: Level }) {
   const t: Record<Level, string> = {
-    L0: "L0 automatic",
-    L1: "L1 operator confirms",
-    L2: "L2 operator approves",
-    L3: "L3 owner approves",
+    L0: "Automatic (L0)",
+    L1: "You confirm (L1)",
+    L2: "You approve (L2)",
+    L3: "Owner approves (L3)",
   };
   return <span className={`chip ${level === "L3" ? "chip-solid" : level === "L2" ? "chip-ink" : ""}`}>{t[level]}</span>;
 }

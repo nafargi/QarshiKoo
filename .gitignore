@@ -1,0 +1,4 @@
+*.pdf
+.impeccable/
+node_modules/
+.next/

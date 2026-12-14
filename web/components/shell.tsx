@@ -10,7 +10,7 @@ import type { Role } from "@/lib/types";
 import { PreviewCtx, Shape, ToastHost, useToast, type ScreenState } from "./ui";
 
 const NAV = [
-  { href: "/", label: "Command center", match: (p: string) => p === "/" },
+  { href: "/dashboard", label: "Command center", match: (p: string) => p.startsWith("/dashboard") },
   { href: "/queue", label: "Recovery queue", match: (p: string) => p.startsWith("/queue") || p.startsWith("/cases") },
   { href: "/approvals", label: "Approvals", match: (p: string) => p.startsWith("/approvals") },
   { href: "/tasks", label: "Tasks", match: (p: string) => p.startsWith("/tasks") },

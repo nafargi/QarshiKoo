@@ -106,7 +106,7 @@ export default function AnalyticsPage() {
       />
       <StateGate loaded={ready} what="Analytics" rows={8} empty={<EmptyState title="Not enough data yet">Import invoices and record payments to see aging, recovery and commitment figures.</EmptyState>}>
         <Section title="Outstanding, overdue and aging" aside="Imported invoices only. Overdue means the due date is before today.">
-          <div className="grid gap-10 pt-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <div className="grid items-start gap-10 pt-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
             <table className="tbl">
               <tbody>
                 <tr>
@@ -272,7 +272,7 @@ export default function AnalyticsPage() {
         </div>
 
         <Section title="Expected receipts" aside="Not guaranteed. Three tiers, kept apart on purpose.">
-          <div className="grid gap-10 pt-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="grid items-start gap-10 pt-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div>
               <p className="font-semibold">Tier 1: approved installments</p>
               <p className="text-ink-2 mb-2">Dated installments from approved commitments. A promise is not a payment.</p>

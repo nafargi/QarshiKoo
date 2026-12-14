@@ -78,10 +78,12 @@ body {
   border: 2px solid var(--color-paper);
 }
 
-a {
-  color: inherit;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+@layer base {
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
 }
 
 h1,
@@ -172,6 +174,14 @@ h3 {
   }
   .tbl tbody tr:hover td {
     background: var(--color-wash);
+  }
+  .tbl th:first-child,
+  .tbl td:first-child {
+    padding-left: 0;
+  }
+  .tbl th:last-child,
+  .tbl td:last-child {
+    padding-right: 0;
   }
   .tbl tr.row-link {
     cursor: pointer;
@@ -319,6 +329,9 @@ h3 {
     display: flex;
     gap: 10px;
     align-items: flex-start;
+  }
+  .note > svg {
+    margin-top: 4px;
   }
   .note-risk {
     border-color: var(--color-risk);

@@ -631,7 +631,7 @@ export const steps: Step[] = [
       ),
     }),
     // The approval was bound to the balance before the 17 Oct payment.
-    { balanceCents: 642000, invoiceVersion: 1, caseState: "AWAITING_APPROVAL", planVersion: 2 },
+    { balanceCents: 642000, invoiceVersion: 1 },
   ),
 
   /* k13 Harbour & Finch: uncertain send */

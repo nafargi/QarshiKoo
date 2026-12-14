@@ -5,7 +5,8 @@ import "./landing.css";
 import { allCases, useStore } from "@/lib/store";
 import { PriorityBreakdown } from "@/components/case-parts";
 import { Shape } from "@/components/ui";
-import { HeroAging } from "@/components/hero-aging";
+import { useEffect, useState } from "react";
+import { HeroGate } from "@/components/hero-gate";
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
@@ -15,11 +16,22 @@ const Arrow = () => (
 
 export default function Landing() {
   const s = useStore();
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  useEffect(() => {
+    const saved = new URLSearchParams(location.search).get("theme") ?? localStorage.getItem("qk-theme");
+    setTheme(saved === "dark" || saved === "light" ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }, []);
+  const toggleTheme = () =>
+    setTheme((t) => {
+      const n = t === "dark" ? "light" : "dark";
+      localStorage.setItem("qk-theme", n);
+      return n;
+    });
   const k1 = allCases(s).find((v) => v.kase.id === "k1")!;
 
   return (
-    <div className="lp">
-      <HeroAging />
+    <div className="lp" data-theme={theme}>
+      <HeroGate theme={theme} onToggleTheme={toggleTheme} />
 
       {/* ================= PROBLEM ================= */}
       <section className="sec container" aria-labelledby="p-h">
@@ -85,8 +97,7 @@ export default function Landing() {
 
       {/* ================= PRINCIPLES ================= */}
       <section id="principles" className="sec container" aria-labelledby="pr-h">
-        <div className="ink-panel" style={{ padding: "clamp(40px,6vw,92px) clamp(24px,4vw,72px)" }}>
-          <div className="grain" aria-hidden />
+        <div className="panel panel-red" style={{ padding: "clamp(40px,6vw,92px) clamp(24px,4vw,72px)" }}>
           <h2 id="pr-h" className="display" style={{ maxWidth: "20ch" }}>
             Four rules that hold the system together.
           </h2>
@@ -187,8 +198,7 @@ export default function Landing() {
 
       {/* ================= CLOSER ================= */}
       <section className="container" aria-labelledby="c-h">
-        <div className="ink-panel closer">
-          <div className="grain" aria-hidden />
+        <div className="panel panel-ink closer">
           <h2 id="c-h" className="display">
             See a whole case, start to finish.
           </h2>
